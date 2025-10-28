@@ -1,0 +1,32 @@
+.page-wrapper {
+  margin: 2rem;
+  padding: 2rem;
+  border-radius: 15px;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+}
+body {
+  font-size: 1.2rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+h6 {
+  font-size: 1.5rem;
+  
+}
+
+p {
+  font-size: 1.5rem;
+  
+}
+
+small {
+  font-size: 1.3rem;
+}
+
+.card-body p {
+  font-size: 1.1rem;
+}

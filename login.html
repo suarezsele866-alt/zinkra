@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio de sesión - ZINKRA</title>
+  <style>
+    /* === ESTILO FUTURISTA DIFUMINADO AZUL NEÓN === */
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Rajdhani', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #021222, #010512 60%, #000000 100%);
+      color: #e0faff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      color: #00d8ff;
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      margin-bottom: 1.5em;
+      letter-spacing: 2px;
+      text-shadow: 0 0 20px rgba(0, 234, 255, 0.7);
+      animation: pulseGlow 4s infinite alternate ease-in-out;
+    }
+
+    @keyframes pulseGlow {
+      from { text-shadow: 0 0 10px rgba(0, 234, 255, 0.4); }
+      to { text-shadow: 0 0 25px rgba(0, 234, 255, 0.8); }
+    }
+
+    .login-container {
+      background: rgba(0, 25, 45, 0.6);
+      padding: 2.5em 3em;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid rgba(0, 234, 255, 0.3);
+      box-shadow: 0 0 25px rgba(0, 234, 255, 0.15);
+      backdrop-filter: blur(10px);
+      margin: 20px;
+    }
+
+    .login-container input {
+      width: 100%;
+      padding: 14px 16px;
+      margin-bottom: 1.2em;
+      border: 1px solid rgba(0, 234, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(10, 20, 35, 0.9);
+      color: #e6fbff;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      box-sizing: border-box;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .login-container input:focus {
+      border-color: rgba(0, 234, 255, 0.6);
+      box-shadow: 0 0 0 3px rgba(0, 234, 255, 0.2), 0 0 30px rgba(0, 234, 255, 0.4);
+      background: rgba(12, 26, 48, 0.95);
+    }
+
+    .login-container input::placeholder {
+      color: #a8d7e6;
+      opacity: 0.8;
+    }
+
+    .login-container button, .login-container a button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, rgba(0, 234, 255, 0.8), rgba(0, 90, 255, 0.8));
+      border: none;
+      border-radius: 14px;
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 25px rgba(0, 234, 255, 0.3);
+      margin-top: 0.5em;
+    }
+
+    .login-container button:hover, .login-container a button:hover {
+      background: linear-gradient(90deg, rgba(0, 90, 255, 0.9), rgba(0, 234, 255, 0.9));
+      transform: scale(1.03);
+      box-shadow: 0 0 35px rgba(0, 234, 255, 0.6);
+      filter: brightness(1.1);
+    }
+
+    .error-message {
+      background-color: rgba(220, 53, 69, 0.15);
+      color: #ff8f8f;
+      border: 1px solid rgba(220, 53, 69, 0.4);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 1.2em;
+      text-align: center;
+      font-size: 0.95rem;
+      box-shadow: 0 0 20px rgba(220, 53, 69, 0.2);
+    }
+
+    .form-group {
+      margin-bottom: 1.2em;
+    }
+    
+    .login-container input[type="password"] {
+      width: 100%;
+      margin-bottom: 0;
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: 2em 1.5em;
+        margin: 15px;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+        margin-bottom: 1.2em;
+      }
+      
+      .login-container input,
+      .login-container button,
+      .login-container a button {
+        padding: 12px 14px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>Iniciar Sesión</h2>
+    <form method="POST" action="login.php">
+      <div id="errorMsg" class="error-message" style="display:none"></div>
+      
+      <div class="form-group">
+        <input type="email" name="correo" placeholder="Correo electrónico" required>
+      </div>
+      
+      <div class="form-group">
+        <input type="password" name="password" placeholder="Contraseña" required>
+      </div>
+      
+      <button type="submit">Iniciar Sesión</button>
+    </form>
+    
+    <a href="principal.php">
+      <button type="button">Volver al Inicio</button>
+    </a>
+  </div>
+
+  <script>
+    (function() {
+      // Mostrar mensajes de error según el parámetro ?error
+      const params = new URLSearchParams(window.location.search);
+      const error = params.get('error');
+      const errorMsg = document.getElementById('errorMsg');
+      
+      if (error && errorMsg) {
+        let text = '';
+        if (error === 'pwd') text = '❌ Contraseña incorrecta. Por favor, inténtalo de nuevo.';
+        else if (error === 'user') text = '❗ Usuario no encontrado. Verifica tus datos.';
+        
+        if (text) {
+          errorMsg.textContent = text;
+          errorMsg.style.display = 'block';
+        }
+      }
+      
+      // Efecto de enfoque suave en los campos del formulario
+      const inputs = document.querySelectorAll('input');
+      inputs.forEach(input => {
+        // Añadir clase al enfocar
+        input.addEventListener('focus', function() {
+          this.parentElement.classList.add('focused');
+        });
+        
+        // Quitar clase al perder el foco
+        input.addEventListener('blur', function() {
+          this.parentElement.classList.remove('focused');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

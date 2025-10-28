@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Registro - ZINKRA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Rajdhani', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #021222, #010512 60%, #000000 100%);
+      color: #e0faff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      color: #00d8ff;
+      text-shadow: 0 0 15px #00d8ff, 0 0 30px rgba(0, 234, 255, 0.5);
+      margin-bottom: 1.5em;
+      letter-spacing: 1px;
+    }
+
+    .registro-container {
+      background: rgba(0, 25, 45, 0.8);
+      padding: 2em;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(0, 234, 255, 0.6);
+      width: 350px;
+    }
+
+    .registro-container input,
+    .registro-container select {
+      width: 100%;
+      padding: 0.8em;
+      margin-bottom: 1em;
+      border: none;
+      border-radius: 8px;
+      background: rgba(30, 60, 90, 0.8);
+      color: #e0faff;
+      font-weight: 500;
+    }
+
+    .registro-container input::placeholder {
+      color: #a8d7ff;
+    }
+
+    .registro-container button {
+      width: 100%;
+      padding: 0.8em;
+      border: none;
+      border-radius: 12px;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 600;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: linear-gradient(90deg, #0077ff, #00c3ff);
+      color: black;
+      box-shadow: 0 0 15px rgba(0, 195, 255, 0.4);
+      margin-bottom: 0.5em;
+    }
+
+    .registro-container button:hover {
+      background: linear-gradient(90deg, #00c3ff, #0077ff);
+      box-shadow: 0 5px 20px rgba(0, 195, 255, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .text-end p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="registro-container">
+    <h2>Registro en ZINKRA</h2>
+    <form method="POST" action="registro.php">
+        <input type="text" name="nombre" placeholder="Nombre completo" required />
+        <input type="email" name="correo" placeholder="Correo electrónico" required />
+        <input type="tel" name="telefono" placeholder="Teléfono " />
+        <input type="password" name="password" placeholder="Contraseña" required />
+       <div class="mb-3 text-end">
+        <button type="submit">Registrarse</button>
+        <p>
+          <button type="button" onclick="window.location.href='principal.php'">Cancelar</button>
+        </p>
+       </div>
+    </form>
+  </div>
+</body>
+</html>
